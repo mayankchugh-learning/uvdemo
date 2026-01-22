@@ -150,3 +150,12 @@ Audited 14 packages in 1ms
 (base) (uvdemo) PS C:\githunb\UV\uvdemo> uv lock
 Resolved 15 packages in 3ms
 (base) (uvdemo) PS C:\githunb\UV\uvdemo> 
+
+(base) (uvdemo) PS C:\githunb\UV\uvdemo> uv add scikit-learn
+Resolved 19 packages in 211ms
+Prepared 4 packages in 11.89s
+Installed 4 packages in 462ms
+ + joblib==1.5.3                                                                                       
+ + scikit-learn==1.8.0                                                                                 
+ + scipy==1.17.0                                                                                       
+ + threadpoolctl==3.6.0

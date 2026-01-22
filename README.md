@@ -57,8 +57,11 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 ### Add individual packages
 ```bash
+uv add bs4
+uv add requests
 uv add numpy
 uv add pandas
+uv add scikit-learn
 ```
 
 ### Add packages from requirements file
