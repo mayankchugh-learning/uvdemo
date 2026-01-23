@@ -14,11 +14,61 @@ pip install uv
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-### Add uv to PATH
+### Add uv to PATH using Windows Powershell
 ```bash
 [Environment]::SetEnvironmentVariable("Path", $env:PATH + ";C:\Users\madfa\.local\bin", "User")
 $env:PATH += ";C:\Users\madfa\.local\bin"
 ```
+
+### Add uv to PATH using Windows Command Prompt alternatively it can be set permanently 
+
+#### Set the User environment variable:
+```bash 
+cmd
+setx Path "%PATH%;C:\Users\madfa\.local\bin"
+```
+
+#### Update the current session's PATH variable:
+```bash 
+cmd
+set PATH=%PATH%;C:\Users\madfa\.local\bin
+```
+
+#### Explanation:
+#### setx is used to set environment variables permanently, making them available in future sessions.
+#### set updates the PATH variable only for the current session.
+
+
+### For a single session (temporary): Linux / mac
+```bash
+export PATH="$PATH:/Users/madfa/.local/bin"
+```
+
+### To make it permanent (for future sessions):
+
+#### If you're using a shell like bash, add the following line to your ~/.bashrc or ~/.bash_profile:
+```bash
+export PATH="$PATH:/Users/madfa/.local/bin"
+```
+
+### If you're using zsh (the default for recent versions of macOS), add it to your ~/.zshrc:
+```bash
+export PATH="$PATH:/Users/madfa/.local/bin"
+```
+
+### Steps to take after editing:
+
+#### After adding the line to your configuration file, run this command to apply the changes immediately:
+```bash
+source ~/.bashrc
+```
+
+#### or
+```bash
+source ~/.zshrc
+```
+
+#### This setup will ensure that the specified directory is included in your PATH for both current and future terminal sessions.
 
 ### Verify installation
 ```bash
@@ -92,6 +142,7 @@ uv lock
 ```bash
 git init
 git add .
+git status
 git commit -m "Initial commit"
 ```
 
